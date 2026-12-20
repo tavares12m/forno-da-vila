@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forno da Vila Pizzaria | Osasco - SP</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Configurações de tema Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fundo': '#0B0F19',
+            'card': '#111827',
+            'destaque': '#EAB308',
+            'texto': '#F9FAFB',
+            'whatsapp': '#22C55E',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0B0F19; color: #F9FAFB; }
+    .card-bg { background-color: #111827; }
+    .destaque { color: #EAB308; }
+    .bg-destaque { background-color: #EAB308; }
+    .whatsapp { background-color: #22C55E; }
+    .whatsapp:hover { background-color: #16a34a; }
+    .filter-btn.active { background-color: #EAB308; color: #0B0F19; font-weight: 700; }
+    .filter-btn { transition: all 0.2s ease; }
+    .pizza-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .pizza-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(234, 179, 8, 0.15); }
+    .hero-gradient { background: linear-gradient(135deg, rgba(11,15,25,0.95) 0%, rgba(11,15,25,0.75) 100%); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ========== MENU FIXO ========== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F19]/95 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <i data-lucide="flame" class="w-6 h-6 text-destaque"></i>
+          <span class="text-lg font-bold tracking-tight">
+            Forno da <span class="destaque">Vila</span>
+          </span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#cardapio" class="hover:text-destaque transition-colors">Cardápio</a>
+          <a href="#combos" class="hover:text-destaque transition-colors">Combos</a>
+          <a href="#horario" class="hover:text-destaque transition-colors">Horário</a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+             class="whatsapp text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pedir agora
+          </a>
+        </nav>
+
+        <!-- Menu Mobile -->
+        <button id="menu-btn" class="md:hidden text-texto" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Expandido -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800 bg-[#0B0F19] px-4 pb-4">
+      <nav class="flex flex-col gap-3 pt-3 text-sm font-medium">
+        <a href="#cardapio" class="py-2 hover:text-destaque transition-colors">Cardápio</a>
+        <a href="#combos" class="py-2 hover:text-destaque transition-colors">Combos</a>
+        <a href="#horario" class="py-2 hover:text-destaque transition-colors">Horário</a>
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+           class="whatsapp text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center justify-center gap-2 mt-2 transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Pedir pelo WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="relative pt-16 min-h-[85vh] flex items-center overflow-hidden">
+    <!-- Imagem de fundo (placeholder) -->
+    <div class="absolute inset-0 bg-cover bg-center" 
+         style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="absolute inset-0 hero-gradient"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-2xl">
+        <!-- Selo -->
+        <span class="inline-flex items-center gap-2 bg-destaque/10 border border-destaque/30 text-destaque text-xs font-semibold px-3 py-1 rounded-full mb-6">
+          <i data-lucide="wheat" class="w-3.5 h-3.5"></i>
+          Massa de fermentação natural
+        </span>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+          Pizza artesanal assada no <span class="destaque">forno a lenha</span>
+        </h1>
+
+        <p class="text-gray-300 text-lg sm:text-xl mb-8 leading-relaxed">
+          Na Vila Yara, em Osasco, cada pizza nasce de uma massa de fermentação natural de 48 horas, 
+          assada no forno a lenha para uma borda crocante e um sabor inconfundível.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#cardapio"
+             class="bg-destaque text-[#0B0F19] font-bold px-8 py-3.5 rounded-full text-center hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+            Ver cardápio
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+             class="whatsapp text-white font-bold px-8 py-3.5 rounded-full text-center transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Pedir no WhatsApp
+          </a>
+        </div>
+
+        <!-- Destaques rápidos -->
+        <div class="grid grid-cols-3 gap-4 mt-12 max-w-md">
+          <div class="text-center">
+            <i data-lucide="clock" class="w-5 h-5 destaque mx-auto mb-1"></i>
+            <p class="text-xs text-gray-400">Fermentação</p>
+            <p class="text-sm font-bold">48 horas</p>
+          </div>
+          <div class="text-center">
+            <i data-lucide="flame" class="w-5 h-5 destaque mx-auto mb-1"></i>
+            <p class="text-xs text-gray-400">Forno</p>
+            <p class="text-sm font-bold">A lenha</p>
+          </div>
+          <div class="text-center">
+            <i data-lucide="map-pin" class="w-5 h-5 destaque mx-auto mb-1"></i>
+            <p class="text-xs text-gray-400">Local</p>
+            <p class="text-sm font-bold">Vila Yara</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CARDÁPIO ========== -->
+  <section id="cardapio" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Título da seção -->
+      <div class="text-center mb-12">
+        <span class="destaque text-sm font-semibold uppercase tracking-widest">Cardápio</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Nossas pizzas artesanais</h2>
+        <p class="text-gray-400 mt-3 max-w-xl mx-auto">
+          Todas as pizzas são feitas com massa de fermentação natural e ingredientes selecionados.
+        </p>
+      </div>
+
+      <!-- Filtros -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10" id="filtros">
+        <button class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold border border-gray-700 bg-card" data-categoria="todas">
+          Todas
+        </button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-gray-700 bg-card" data-categoria="tradicionais">
+          Tradicionais
+        </button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-gray-700 bg-card" data-categoria="especiais">
+          Especiais
+        </button>
+        <button class="filter-btn px-5 py-2 rounded-full text-sm font-semibold border border-gray-700 bg-card" data-categoria="doces">
+          Doces
+        </button>
+      </div>
+
+      <!-- Grid de pizzas -->
+      <div id="grid-pizzas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMBOS ========== -->
+  <section id="combos" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#0d111c]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="destaque text-sm font-semibold uppercase tracking-widest">Combos</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Combos de fim de semana</h2>
+        <p class="text-gray-400 mt-3 max-w-xl mx-auto">
+          Perfeitos para dividir com a família ou os amigos. Válidos de sexta a domingo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Combo 1 -->
+        <div class="card-bg rounded-2xl p-6 sm:p-8 border border-gray-800 relative overflow-hidden">
+          <div class="absolute top-4 right-4 bg-destaque text-[#0B0F19] text-xs font-bold px-3 py-1 rounded-full">
+            Mais pedido
+          </div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-destaque/10 flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6 destaque"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Combo Família</h3>
+              <p class="text-sm text-gray-400">Serve 3 a 4 pessoas</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-6 text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>2 pizzas grandes (sabores tradicionais ou especiais)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>1 borda recheada de catupiry</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>1 refrigerante 2L</span>
+            </li>
+          </ul>
+
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-gray-400 line-through">De R$ 149,90</p>
+              <p class="text-3xl font-extrabold destaque">R$ 119,90</p>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20o%20Combo%20Fam%C3%ADlia" target="_blank" rel="noopener"
+               class="whatsapp text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-colors flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Pedir
+            </a>
+          </div>
+        </div>
+
+        <!-- Combo 2 -->
+        <div class="card-bg rounded-2xl p-6 sm:p-8 border border-gray-800">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full bg-destaque/10 flex items-center justify-center">
+              <i data-lucide="heart" class="w-6 h-6 destaque"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Combo Casal</h3>
+              <p class="text-sm text-gray-400">Serve 2 pessoas</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 mb-6 text-sm">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>1 pizza grande (sabor à escolha)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>1 porção de pão de alho artesanal</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>2 refrigerantes lata</span>
+            </li>
+          </ul>
+
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-gray-400 line-through">De R$ 99,90</p>
+              <p class="text-3xl font-extrabold destaque">R$ 79,90</p>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20o%20Combo%20Casal" target="_blank" rel="noopener"
+               class="whatsapp text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-colors flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Pedir
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HORÁRIO E LOCALIZAÇÃO ========== -->
+  <section id="horario" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <!-- Informações -->
+        <div>
+          <span class="destaque text-sm font-semibold uppercase tracking-widest">Horário & Local</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-6">Venha nos visitar</h2>
+
+          <div class="space-y-5">
+            <!-- Horário -->
+            <div class="flex items-start gap-4 card-bg p-5 rounded-xl border border-gray-800">
+              <div class="w-11 h-11 rounded-full bg-destaque/10 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5 destaque"></i>
+              </div>
+              <div>
+                <h3 class="font-bold mb-1">Horário de funcionamento</h3>
+                <p class="text-sm text-gray-300">Terça a domingo</p>
+                <p class="text-sm text-gray-300">18h às 23h30</p>
+                <p class="text-xs text-gray-500 mt-1">Segunda-feira: fechado</p>
+              </div>
+            </div>
+
+            <!-- Endereço -->
+            <div class="flex items-start gap-4 card-bg p-5 rounded-xl border border-gray-800">
+              <div class="w-11 h-11 rounded-full bg-destaque/10 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5 destaque"></i>
+              </div>
+              <div>
+                <h3 class="font-bold mb-1">Endereço</h3>
+                <p class="text-sm text-gray-300">Rua das Pizzas Artesanais, 123</p>
+                <p class="text-sm text-gray-300">Vila Yara — Osasco/SP</p>
+                <p class="text-xs text-gray-500 mt-1">CEP: 06000-000 (fictício)</p>
+              </div>
+            </div>
+
+            <!-- Contato -->
+            <div class="flex items-start gap-4 card-bg p-5 rounded-xl border border-gray-800">
+              <div class="w-11 h-11 rounded-full bg-destaque/10 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5 destaque"></i>
+              </div>
+              <div>
+                <h3 class="font-bold mb-1">Pedidos pelo WhatsApp</h3>
+                <p class="text-sm text-gray-300">(11) 99999-9999</p>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1 text-destaque text-sm font-semibold mt-2 hover:underline">
+                  Chamar no WhatsApp
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa placeholder -->
+        <div class="card-bg rounded-2xl border border-gray-800 overflow-hidden h-80 lg:h-[28rem] relative">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+            <i data-lucide="map" class="w-16 h-16 destaque/60 mb-4 opacity-60"></i>
+            <p class="font-bold text-lg">Vila Yara — Osasco/SP</p>
+            <p class="text-sm text-gray-400 mt-1">Mapa ilustrativo (endereço fictício)</p>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+               class="whatsapp text-white font-semibold px-5 py-2.5 rounded-full text-sm mt-6 transition-colors flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Pedir pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="border-t border-gray-800 bg-[#0d111c] py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- Marca -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="flame" class="w-6 h-6 destaque"></i>
+            <span class="text-lg font-bold">Forno da <span class="destaque">Vila</span></span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Pizzaria artesanal em Osasco/SP. Massa de fermentação natural, forno a lenha e ingredientes selecionados.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h3 class="font-bold mb-4 text-sm uppercase tracking-wider">Navegação</h3>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#cardapio" class="hover:text-destaque transition-colors">Cardápio</a></li>
+            <li><a href="#combos" class="hover:text-destaque transition-colors">Combos</a></li>
+            <li><a href="#horario" class="hover:text-destaque transition-colors">Horário</a></li>
+            <li>
+              <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="hover:text-destaque transition-colors">
+                Pedir no WhatsApp
+              </a>
+            </li>
+            <li><a href="#" id="link-privacidade" class="hover:text-destaque transition-colors">Política de Privacidade</a></li>
+            <li><a href="#" id="link-termos" class="hover:text-destaque transition-colors">Termos e Condições</a></li>
+            <li><a href="#" id="link-preferencias" class="hover:text-destaque transition-colors">Preferências de Cookies</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato -->
+        <div>
+          <h3 class="font-bold mb-4 text-sm uppercase tracking-wider">Contato</h3>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 destaque mt-0.5 shrink-0"></i>
+              <span>Rua das Pizzas Artesanais, 123<br>Vila Yara — Osasco/SP</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 destaque shrink-0"></i>
+              <span>Ter a Dom — 18h às 23h30</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 destaque shrink-0"></i>
+              <span>(11) 99999-9999</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2025 Forno da Vila Pizzaria. Todos os direitos reservados.</p>
+        <p>Endereço, telefone e preços fictícios para fins demonstrativos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS PRINCIPAIS ========== -->
+  <script>
+    // ----- Dados das pizzas -----
+    const pizzas = [
+      // Tradicionais
+      {
+        id: 1,
+        nome: 'Margherita',
+        descricao: 'Molho de tomate italiano, muçarela de búfala, manjericão fresco e azeite extravirgem.',
+        preco: 49.90,
+        categoria: 'tradicionais',
+        imagem: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 2,
+        nome: 'Calabresa Artesanal',
+        descricao: 'Calabresa fatiada na hora, cebola roxa, azeitonas pretas e orégano.',
+        preco: 54.90,
+        categoria: 'tradicionais',
+        imagem: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 3,
+        nome: 'Quatro Queijos',
+        descricao: 'Muçarela, gorgonzola, parmesão e catupiry cremoso.',
+        preco: 59.90,
+        categoria: 'tradicionais',
+        imagem: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80'
+      },
+      // Especiais
+      {
+        id: 4,
+        nome: 'Vila Yara',
+        descricao: 'Nossa assinatura: muçarela, pepperoni artesanal, mel picante e rúcula fresca.',
+        preco: 69.90,
+        categoria: 'especiais',
+        imagem: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 5,
+        nome: 'Forno a Lenha',
+        descricao: 'Muçarela, bacon crocante, cebola caramelizada e pimenta biquinho.',
+        preco: 64.90,
+        categoria: 'especiais',
+        imagem: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80'
+      },
+      // Doces
+      {
+        id: 6,
+        nome: 'Doce de Leite com Banana',
+        descricao: 'Doce de leite artesanal, banana caramelizada e canela em pó.',
+        preco: 44.90,
+        categoria: 'doces',
+        imagem: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    // ----- Renderizar cards -----
+    const gridPizzas = document.getElementById('grid-pizzas');
+
+    function renderizarPizzas(categoria) {
+      const filtradas = categoria === 'todas'
+        ? pizzas
+        : pizzas.filter(p => p.categoria === categoria);
+
+      gridPizzas.innerHTML = filtradas.map(pizza => `
+        <div class="pizza-card card-bg rounded-2xl border border-gray-800 overflow-hidden flex flex-col">
+          <div class="h-48 overflow-hidden">
+            <img src="${pizza.imagem}" alt="${pizza.nome}" loading="lazy"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-bold text-lg leading-tight">${pizza.nome}</h3>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-destaque/10 text-destaque whitespace-nowrap capitalize">
+                ${pizza.categoria}
+              </span>
+            </div>
+            <p class="text-sm text-gray-400 leading-relaxed flex-1">${pizza.descricao}</p>
+            <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-800">
+              <span class="text-xl font-extrabold destaque">
+                R$ ${pizza.preco.toFixed(2).replace('.', ',')}
+              </span>
+              <a href="https://wa.me/5511999999999?text=${encodeURIComponent('Olá! Quero pedir a pizza ' + pizza.nome)}"
+                 target="_blank" rel="noopener"
+                 class="whatsapp text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Pedir
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Reinicializa os ícones Lucide nos novos elementos
+      lucide.createIcons();
+    }
+
+    // ----- Filtros -----
+    const botoesFiltro = document.querySelectorAll('.filter-btn');
+
+    botoesFiltro.forEach(botao => {
+      botao.addEventListener('click', () => {
+        // Remove active de todos
+        botoesFiltro.forEach(b => b.classList.remove('active'));
+        // Adiciona active ao clicado
+        botao.classList.add('active');
+        // Renderiza a categoria
+        renderizarPizzas(botao.dataset.categoria);
+      });
+    });
+
+    // ----- Menu mobile -----
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fecha o menu mobile ao clicar em um link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ----- Inicialização -----
+    renderizarPizzas('todas');
+    lucide.createIcons();
+  </script>
+
+  <!-- ========== MODAL: POLÍTICA DE PRIVACIDADE (LGPD) ========== -->
+  <div id="modal-privacidade" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="titulo-privacidade">
+    <div class="card-bg border border-gray-800 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative">
+
+      <button class="modal-fechar absolute top-4 right-4 text-gray-400 hover:text-destaque transition-colors" aria-label="Fechar">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h2 id="titulo-privacidade" class="text-2xl font-extrabold mb-1">Política de Privacidade</h2>
+      <p class="text-xs text-gray-500 mb-5">Última atualização: janeiro de 2025 · Adequada à LGPD (Lei nº 13.709/2018)</p>
+
+      <!-- Aviso de site fictício -->
+      <div class="bg-destaque/10 border border-destaque/30 rounded-xl p-4 mb-6 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 destaque mt-0.5 shrink-0"></i>
+        <p class="text-sm text-gray-200 leading-relaxed">
+          <strong class="destaque">Aviso importante:</strong> o <strong>Forno da Vila Pizzaria</strong> é um site
+          <strong>demonstrativo e fictício</strong>. Nome, endereço, telefone, preços, combos e horários são
+          inventados e não correspondem a um estabelecimento real. Nenhum pedido é efetivamente processado e
+          nenhum dado pessoal é coletado, armazenado ou transmitido a servidores por meio desta página.
+        </p>
+      </div>
+
+      <div class="space-y-5 text-sm text-gray-300 leading-relaxed">
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">1. Quem somos</h3>
+          <p>
+            Esta página foi criada apenas para fins de demonstração de layout e funcionalidades. Não há
+            pessoa física ou jurídica responsável pelo tratamento de dados, pois não há tratamento de dados
+            em servidor. Em um cenário real, o controlador seria a própria pizzaria, com canal de contato
+            informado no rodapé.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">2. Coleta mínima de dados</h3>
+          <p>
+            Este site <strong>não possui formulários, cadastro, login ou área do cliente</strong>. A única
+            interação que pode gerar compartilhamento de dados ocorre quando você clica em um botão
+            <span class="destaque font-semibold">"Pedir no WhatsApp"</span>:
+          </p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>O clique abre o aplicativo ou o site do WhatsApp (<span class="destaque">wa.me</span>) em uma nova aba;</li>
+            <li>Uma mensagem pré-preenchida é exibida (ex.: nome da pizza escolhida);</li>
+            <li>O envio só acontece se <strong>você</strong> decidir enviar a mensagem;</li>
+            <li>A partir desse ponto, aplicam-se as políticas do próprio WhatsApp/Meta, sobre as quais este site não tem controle.</li>
+          </ul>
+          <p class="mt-2">
+            Nenhum dado é enviado ao servidor desta página, pois ela é estática (HTML/CSS/JS puro).
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">3. Armazenamento local (localStorage)</h3>
+          <p>
+            Para lembrar sua preferência de cookies, este site grava <strong>uma única chave</strong> no
+            <span class="destaque">localStorage</span> do seu navegador:
+          </p>
+          <div class="bg-[#0B0F19] border border-gray-800 rounded-lg p-3 mt-2 font-mono text-xs text-gray-300 overflow-x-auto">
+            <span class="destaque">forno_da_vila_cookie_consent</span> → <span class="text-gray-400">"aceito"</span> ou <span class="text-gray-400">"recusado"</span>
+          </div>
+          <p class="mt-2">
+            Essa informação fica apenas no seu dispositivo, não é enviada a ninguém e serve exclusivamente
+            para não exibir o banner de cookies novamente. Não utilizamos cookies de rastreamento,
+            publicidade ou analytics.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">4. Base legal (LGPD)</h3>
+          <p>
+            O armazenamento local da preferência de cookies fundamenta-se no <strong>consentimento</strong>
+            do titular (art. 7º, I, da LGPD), manifestado ao clicar em "Aceitar". O clique em "Recusar"
+            também é respeitado: nenhuma informação é gravada além do próprio registro da recusa, para que
+            o banner não reapareça. Você pode revogar o consentimento a qualquer momento em
+            <span class="destaque">"Preferências de Cookies"</span>, no rodapé.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">5. Direitos do titular</h3>
+          <p>Nos termos do art. 18 da LGPD, você tem direito a:</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>Confirmação da existência de tratamento (aqui, apenas o registro local citado no item 3);</li>
+            <li>Acesso aos dados armazenados;</li>
+            <li>Correção de dados incompletos ou desatualizados;</li>
+            <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+            <li>Portabilidade dos dados;</li>
+            <li>Eliminação dos dados tratados com base no consentimento;</li>
+            <li>Informação sobre compartilhamento (não há compartilhamento com terceiros);</li>
+            <li>Revogação do consentimento.</li>
+          </ul>
+          <p class="mt-2">
+            Como nada é enviado a servidores, para exercer esses direitos basta <strong>limpar os dados do
+            site no seu navegador</strong> (Configurações → Privacidade → Dados de sites) ou usar o link
+            "Preferências de Cookies" no rodapé para reabrir o banner e alterar sua escolha.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">6. Compartilhamento de dados</h3>
+          <p>
+            Não vendemos, alugamos nem compartilhamos dados com terceiros. O único desvio possível ocorre
+            quando você opta por abrir o WhatsApp por conta própria, conforme o item 2.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">7. Segurança e retenção</h3>
+          <p>
+            A chave de localStorage permanece no seu navegador até que você a apague ou limpe os dados do
+            site. Não há prazo de retenção em servidor, pois não há servidor envolvido.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">8. Menores de idade</h3>
+          <p>
+            O site não é direcionado a menores de 18 anos e não coleta intencionalmente dados de crianças
+            ou adolescentes.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">9. Alterações desta política</h3>
+          <p>
+            Por se tratar de conteúdo demonstrativo, esta política pode ser atualizada a qualquer momento,
+            sem aviso prévio. A data de "última atualização" no topo indica a versão vigente.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">10. Contato</h3>
+          <p>
+            Por ser um site fictício, não há canal real de atendimento nem Encarregado de Dados (DPO)
+            designado. Em um cenário real, o contato seria feito pelo WhatsApp informado no rodapé.
+          </p>
+        </section>
+
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-gray-800 flex flex-col sm:flex-row gap-3 justify-end">
+        <button class="modal-fechar px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-700 text-gray-300 hover:border-destaque hover:text-destaque transition-colors">
+          Fechar
+        </button>
+        <a href="https://wa.me/5511999999999" target="_blank" rel="noopener"
+           class="whatsapp text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Falar no WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== MODAL: TERMOS E CONDIÇÕES ========== -->
+  <div id="modal-termos" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="titulo-termos">
+    <div class="card-bg border border-gray-800 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative">
+
+      <button class="modal-fechar absolute top-4 right-4 text-gray-400 hover:text-destaque transition-colors" aria-label="Fechar">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h2 id="titulo-termos" class="text-2xl font-extrabold mb-1">Termos e Condições</h2>
+      <p class="text-xs text-gray-500 mb-5">Última atualização: janeiro de 2025</p>
+
+      <div class="bg-destaque/10 border border-destaque/30 rounded-xl p-4 mb-6 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 destaque mt-0.5 shrink-0"></i>
+        <p class="text-sm text-gray-200 leading-relaxed">
+          <strong class="destaque">Aviso:</strong> este é um site demonstrativo e fictício. Nenhum pedido é
+          realmente processado, e os preços, endereços e telefones são meramente ilustrativos.
+        </p>
+      </div>
+
+      <div class="space-y-5 text-sm text-gray-300 leading-relaxed">
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">1. Uso do site</h3>
+          <p>Ao navegar, você concorda com estes termos. O conteúdo tem finalidade exclusivamente demonstrativa.</p>
+        </section>
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">2. Pedidos</h3>
+          <p>Os botões de pedido redirecionam para um link provisório do WhatsApp (https://wa.me). Nenhuma transação real é realizada por meio deste site.</p>
+        </section>
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">3. Preços e disponibilidade</h3>
+          <p>Preços, combos e horários são fictícios e podem ser alterados sem aviso prévio.</p>
+        </section>
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">4. Propriedade intelectual</h3>
+          <p>Marcas, textos e imagens de terceiros pertencem aos seus respectivos donos. O layout é fornecido apenas para fins de demonstração.</p>
+        </section>
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">5. Limitação de responsabilidade</h3>
+          <p>Os criadores deste site demonstrativo não se responsabilizam por qualquer uso indevido das informações aqui contidas.</p>
+        </section>
+        <section>
+          <h3 class="text-base font-bold text-texto mb-1.5">6. Legislação aplicável</h3>
+          <p>Estes termos são regidos pelas leis brasileiras, incluindo o Marco Civil da Internet (Lei nº 12.965/2014) e a LGPD (Lei nº 13.709/2018).</p>
+        </section>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-gray-800 flex justify-end">
+        <button class="modal-fechar px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-700 text-gray-300 hover:border-destaque hover:text-destaque transition-colors">
+          Fechar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== BANNER FIXO DE COOKIES ========== -->
+  <div id="banner-cookies" class="hidden fixed bottom-0 left-0 right-0 z-[90] bg-[#111827] border-t border-gray-800 px-4 py-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <div class="flex items-start gap-3 flex-1">
+        <i data-lucide="cookie" class="w-5 h-5 destaque mt-0.5 shrink-0"></i>
+        <p class="text-sm text-gray-300 leading-relaxed">
+          Usamos cookies e armazenamento local para lembrar sua preferência. Este é um site demonstrativo/fictício
+          e nenhum dado é enviado a servidores. Saiba mais na
+          <a href="#" id="link-privacidade-banner" class="destaque underline hover:no-underline">Política de Privacidade</a>.
+        </p>
+      </div>
+      <div class="flex gap-3 shrink-0 self-end sm:self-auto">
+        <button id="btn-recusar-cookies" class="px-4 py-2 rounded-full text-sm font-semibold border border-gray-700 text-gray-300 hover:border-destaque hover:text-destaque transition-colors">
+          Recusar
+        </button>
+        <button id="btn-aceitar-cookies" class="whatsapp text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+          Aceitar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPT: MODAIS + COOKIES ========== -->
+  <script>
+    (function () {
+      // ----- Utilitários de modal -----
+      const abrirModal = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      };
+
+      const fecharTodosModais = () => {
+        document.querySelectorAll('#modal-privacidade, #modal-termos').forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+      };
+
+      // ----- Links dos modais -----
+      const linkPriv    = document.getElementById('link-privacidade');
+      const linkTermos  = document.getElementById('link-termos');
+      const linkPrivBan = document.getElementById('link-privacidade-banner');
+      const linkPrefer  = document.getElementById('link-preferencias');
+
+      if (linkPriv)    linkPriv.addEventListener('click',    e => { e.preventDefault(); abrirModal('modal-privacidade'); });
+      if (linkTermos)  linkTermos.addEventListener('click',  e => { e.preventDefault(); abrirModal('modal-termos'); });
+      if (linkPrivBan) linkPrivBan.addEventListener('click', e => { e.preventDefault(); abrirModal('modal-privacidade'); });
+
+      // Fechar modais: botão X, botão "Fechar", clique no fundo, ESC
+      document.querySelectorAll('.modal-fechar').forEach(btn => {
+        btn.addEventListener('click', fecharTodosModais);
+      });
+      document.querySelectorAll('#modal-privacidade, #modal-termos').forEach(modal => {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) fecharTodosModais();
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') fecharTodosModais();
+      });
+
+      // ----- Banner de cookies + localStorage -----
+      const CHAVE = 'forno_da_vila_cookie_consent';
+      const banner     = document.getElementById('banner-cookies');
+      const btnAceitar = document.getElementById('btn-aceitar-cookies');
+      const btnRecusar = document.getElementById('btn-recusar-cookies');
+
+      const mostrarBanner = () => banner && banner.classList.remove('hidden');
+      const esconderBanner = () => banner && banner.classList.add('hidden');
+
+      const salvarEscolha = (valor) => {
+        try { localStorage.setItem(CHAVE, valor); } catch (err) { /* ignora */ }
+        esconderBanner();
+      };
+
+      let escolhaSalva = null;
+      try { escolhaSalva = localStorage.getItem(CHAVE); } catch (err) { /* ignora */ }
+
+      if (!escolhaSalva) mostrarBanner();
+
+      if (btnAceitar) btnAceitar.addEventListener('click', () => salvarEscolha('aceito'));
+      if (btnRecusar) btnRecusar.addEventListener('click', () => salvarEscolha('recusado'));
+
+      if (linkPrefer) {
+        linkPrefer.addEventListener('click', e => {
+          e.preventDefault();
+          mostrarBanner();
+        });
+      }
+
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
